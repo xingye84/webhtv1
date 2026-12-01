@@ -966,6 +966,16 @@ public class Setting {
 
 
 
+    /** 仅 leanback TV 构建允许启用 YouTube 首页推荐兜底。 */
+    public static boolean isYoutubeHomeFallbackEnabled() {
+        return BuildConfig.FLAVOR.startsWith("leanback")
+                && Prefers.getBoolean("youtube_home_fallback", false);
+    }
+
+    public static void putYoutubeHomeFallbackEnabled(boolean enabled) {
+        Prefers.put("youtube_home_fallback", enabled);
+    }
+
     public static boolean isHomeVodAutoLoad() {
         return Prefers.getBoolean("home_vod_auto_load", true);
     }
