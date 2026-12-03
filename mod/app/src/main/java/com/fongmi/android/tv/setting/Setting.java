@@ -1676,6 +1676,16 @@ public class Setting {
         return saved.equalsIgnoreCase(h);
     }
 
+    /** 仅 leanback TV 构建允许启用 YouTube 首页推荐兜底。 */
+    public static boolean isYoutubeHomeFallbackEnabled() {
+        return BuildConfig.FLAVOR.startsWith("leanback")
+                && Prefers.getBoolean("youtube_home_fallback", false);
+    }
+
+    public static void putYoutubeHomeFallbackEnabled(boolean enabled) {
+        Prefers.put("youtube_home_fallback", enabled);
+    }
+
     /** 本地 SMB 播放入口，默认关闭。 */
     public static boolean isSmbEntryEnabled() {
         return Prefers.getBoolean("smb_entry_enabled", false);
@@ -1683,6 +1693,25 @@ public class Setting {
 
     public static void putSmbEntryEnabled(boolean enabled) {
         Prefers.put("smb_entry_enabled", enabled);
+    }
+
+    /** MPV 分支：直播期间临时强制使用 EXO，默认开启。 */
+    public static boolean isLiveForceExo() {
+        return Prefers.getBoolean("live_force_exo", true);
+    }
+
+    public static void putLiveForceExo(boolean enabled) {
+        Prefers.put("live_force_exo", enabled);
+    }
+
+
+    /** 个性设置：显示当前播放文件大小，默认开启。 */
+    public static boolean isShowVideoSize() {
+        return Prefers.getBoolean("show_video_size", true);
+    }
+
+    public static void putShowVideoSize(boolean enabled) {
+        Prefers.put("show_video_size", enabled);
     }
 
 }

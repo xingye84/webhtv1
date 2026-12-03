@@ -81,7 +81,13 @@ public class SettingPersonalActivity extends BaseActivity {
         try { mBinding.mpvScreenshotBtn.setOnClickListener(this::setMpvScreenshotBtn); } catch (Throwable ignored) {}
         try { mBinding.mpvScreenshotBrightnessBoost.setOnClickListener(this::setMpvScreenshotBrightnessBoost); } catch (Throwable ignored) {}
         try { mBinding.mpvScreenshotContrast.setOnClickListener(this::setMpvScreenshotContrast); } catch (Throwable ignored) {}
-        try { mBinding.hdrToSdr.setOnClickListener(this::setHdrToSdr); } catch (Throwable ignored) {}
+        try { mBinding.hdrToSdr.setOnClickListener(this::setHdrToSdr);
+        try {
+            mBinding.showVideoSizeSetting.setOnClickListener(view -> {
+                Setting.putShowVideoSize(!Setting.isShowVideoSize());
+                mBinding.showVideoSizeSettingText.setText(getSwitch(Setting.isShowVideoSize()));
+            });
+        } catch (Throwable ignored) {} } catch (Throwable ignored) {}
         try { mBinding.mpvFontScale.setOnClickListener(this::setMpvFontScale); } catch (Throwable ignored) {}
         try { mBinding.debugLog.setOnClickListener(this::setDebugLog); } catch (Throwable ignored) {}
         try { mBinding.webviewLive.setOnClickListener(this::setWebViewLive); } catch (Throwable ignored) {}
@@ -89,6 +95,8 @@ public class SettingPersonalActivity extends BaseActivity {
         try {
             mBinding.smbEntry.setFocusableInTouchMode(false);
             mBinding.smbEntry.setOnClickListener(this::setSmbEntry);
+            mBinding.liveForceExo.setFocusableInTouchMode(false);
+            mBinding.liveForceExo.setOnClickListener(this::setLiveForceExo);
         } catch (Throwable ignored) {}
     }
 
@@ -113,6 +121,7 @@ public class SettingPersonalActivity extends BaseActivity {
             mBinding.globalHistoryText.setText(String.valueOf(gh));
         }
         mBinding.playBackToDetailText.setText(getSwitch(Setting.isPlayBackToDetail()));
+        try { mBinding.showVideoSizeSettingText.setText(getSwitch(Setting.isShowVideoSize())); } catch (Throwable ignored) {}
         mBinding.searchThreadText.setText(String.valueOf(Setting.getSearchThread()));
         mBinding.subtitleAutoMatchText.setText(getSwitch(Setting.isSubtitleAutoMatchEnabled()));
         String lang = Setting.getSubtitlePreferredLanguage();
@@ -146,6 +155,7 @@ public class SettingPersonalActivity extends BaseActivity {
         try { mBinding.webviewLiveText.setText(getSwitch(Setting.isWebViewLiveEnabled())); } catch (Throwable ignored) {}
         try { mBinding.recommendSourceText.setText(recommendSourceLabel()); } catch (Throwable ignored) {}
         try { mBinding.smbEntryText.setText(getSwitch(Setting.isSmbEntryEnabled())); } catch (Throwable ignored) {}
+        try { mBinding.liveForceExoText.setText(getSwitch(Setting.isLiveForceExo())); } catch (Throwable ignored) {}
         // TV-only rows may be GONE on mobile via layout; still safe if present
         try {
             boolean tv = false;
@@ -544,6 +554,11 @@ public class SettingPersonalActivity extends BaseActivity {
         Setting.putSmbEntryEnabled(!Setting.isSmbEntryEnabled());
         refreshTexts();
         try { RefreshEvent.home(); } catch (Throwable ignored) {}
+    }
+
+    private void setLiveForceExo(View view) {
+        Setting.putLiveForceExo(!Setting.isLiveForceExo());
+        refreshTexts();
     }
 
 }

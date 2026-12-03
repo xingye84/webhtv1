@@ -219,6 +219,7 @@ if [[ -f "$MOD/hooks/inject_live_channel_zorder.py" ]]; then
   python3 "$MOD/hooks/inject_live_channel_zorder.py" "$ROOT" || exit 1
 fi
 run_hook "$MOD/hooks/fix_update_setting_stubs.py"
+run_hook "$MOD/hooks/inject_youtube_home_fallback.py"
 run_hook "$MOD/hooks/inject_result_msg_ui.py"
 
 if [[ -f "$MOD/hooks/inject_subtitle_style.py" ]]; then
@@ -297,4 +298,21 @@ fi
 if [[ -f "$MOD/hooks/fix_mpv_subtitle_runtime.py" ]]; then
   echo "[mod] fix_mpv_subtitle_runtime"
   python3 "$MOD/hooks/fix_mpv_subtitle_runtime.py" "$ROOT" || exit 1
+fi
+
+# MPV 分支：直播期间临时强制 EXO，退出后恢复原播放器偏好
+if [[ -f "$MOD/hooks/inject_live_force_exo.py" ]]; then
+  echo "[mod] inject_live_force_exo"
+  python3 "$MOD/hooks/inject_live_force_exo.py" "$ROOT" || exit 1
+fi
+
+# 播放控制栏当前视频大小：在其他播放器补丁之后最后注入
+if [[ -f "$MOD/hooks/inject_video_size.py" ]]; then
+  echo "[mod] inject_video_size"
+  python3 "$MOD/hooks/inject_video_size.py" "$ROOT" || exit 1
+fi
+
+if [[ -f "$MOD/hooks/fix_immersive_audio_video_gate.py" ]]; then
+  echo "[mod] fix_immersive_audio_video_gate"
+  python3 "$MOD/hooks/fix_immersive_audio_video_gate.py" "$ROOT" || exit 1
 fi
