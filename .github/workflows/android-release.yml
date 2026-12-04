@@ -1,6 +1,11 @@
 name: Android Release
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/android-release.yml"
   schedule:
     # 每天6小时检查是否需要打包
     - cron: "0 */6 * * *"
@@ -374,16 +379,10 @@ jobs:
           echo "上游同步 : synced=$SYNCED reason=$SYNC_REASON"
           echo "=========================================="
 
-          # 定时任务：仅当「本轮成功同步了已发版的上游」才打包
-          # 避免：上游只推源码未发 Release 时误打包，或无同步却重复发版
-          if [ "$EVENT" = "schedule" ]; then
-            if [ "$SYNCED" != "true" ]; then
-              echo "定时任务且本轮未同步上游 → 跳过打包"
-              echo "build=false" >> "$GITHUB_OUTPUT"
-              echo "reason=schedule-no-upstream-sync" >> "$GITHUB_OUTPUT"
-              exit 0
-            fi
-            echo "定时任务且本轮已同步就绪上游 → 继续打包检测"
+          # 打包依据：本地分支是否存在尚未发布的提交。
+          # 上游同步是否成功只影响是否更新源码，不得阻止本地已有提交打包。
+          if [ "$EVENT" = "schedule" ] && [ "$SYNCED" != "true" ]; then
+            echo "本轮未同步上游（${SYNC_REASON}），继续检查本地未发布提交"
           fi
 
           # 手动 force_build
